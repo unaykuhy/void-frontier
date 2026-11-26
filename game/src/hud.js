@@ -44,7 +44,7 @@ export function createHUD(root) {
         put(id,`${ok?'●':'○'} ${label}`);ids[id].classList.toggle('valid',ok);
       }
       put('weather-state',m.storm>.3?'DUST FRONT / VISIBILITY REDUCED':'VISIBILITY / CLEAR');
-      const warning=s.crashed?s.reason:s.fuel===0?'ENGINE FLAMEOUT · GLIDE':s.fuel<15?'LOW FUEL':!s.grounded&&s.speed<68?'STALL · INCREASE THRUST':s.airborne&&s.agl<55?'TERRAIN · PULL UP':m.inside&&!m.scanning?'SCAN PAUSED · CHECK FLIGHT ENVELOPE':'';
+      const warning=s.crashed?s.reason:s.fuel===0?'ENGINE FLAMEOUT · GLIDE':s.fuel<15?'LOW FUEL':!s.grounded&&s.speed<68?'STALL · INCREASE THRUST':s.airborne&&s.agl<55?'TERRAIN · PULL UP':!preview&&m.inside&&!m.scanning?'SCAN PAUSED · CHECK FLIGHT ENVELOPE':'';
       put('warning',warning);put('speed-trend',s.grounded?'ROTATE AT 62 M/S':m.speedOK?'SCAN SPEED OK':'TARGET 80–135');
       put('location',s.grounded?'PORT HALCYON · RWY 09/27':m.inside?'MERIDIAN TRENCH · SURVEY GRID':'TALOS-V · TRANSIT CORRIDOR');
       put('bearing',`${String(Math.round(m.bearing)).padStart(3,'0')}°`);put('waypoint-range',`${(m.distance/1000).toFixed(1)} KM · ALT 400`);
