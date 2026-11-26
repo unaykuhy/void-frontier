@@ -1,61 +1,11 @@
-// Every tuning number and colour in one place. The playfield is a fixed 1280x720 logical area;
-// the renderer scales it to the window, so no rule below depends on the screen size.
-
-export const FIELD = { width: 1280, height: 720, groundY: 664 };
-
-/** The simulation's fixed step, in seconds: 60 updates a second whatever the display's rate. */
-export const STEP = 1 / 60;
-
-export const PLAYER = {
-  width: 72,
-  height: 24,
-  speed: 560,
-  invulnerable: 1.5,
-};
-
-export const LIVES = 3;
-
-export const BLOCK = {
-  minWidth: 40,
-  maxWidth: 110,
-  height: 36,
-  speed: 240,
-  speedPerLevel: 30,
-  speedJitter: 90,
-  interval: 0.55,
-  intervalScale: 0.88,
-  minInterval: 0.14,
-  dodgePoints: 1,
-};
-
-export const COIN = {
-  size: 24,
-  speed: 190,
-  speedPerLevel: 14,
-  interval: 1.4,
-  intervalJitter: 0.8,
-  points: 10,
-};
-
-/** Seconds of play per level, and the last level: speeds and spawn rates stop growing there. */
-export const LEVEL = { seconds: 12, max: 12 };
-
-/** How many falling things can exist at once; the pool is allocated once, at boot. */
-export const POOL_SIZE = 64;
-
-export const PALETTE = {
-  backdrop: '#11141b',
-  sky: '#1b1f2a',
-  ground: '#2a3040',
-  player: '#4fc3f7',
-  block: '#e5534b',
-  coin: '#f2c94c',
-  panel: '#252b38',
-  text: '#eef1f5',
-  muted: '#8b93a3',
-};
-
-export const FONT = 'system-ui, -apple-system, "Segoe UI", sans-serif';
-
-/** Where the best score is kept between visits (this browser only). */
-export const BEST_KEY = 'block-dodger.best';
+export const WORLD = Object.freeze({ name: 'Talos-V', gravity: 6.2, radius: 10500, ceiling: 2400, seed: 90727 });
+export const RUNWAY = Object.freeze({ x: 0, height: 24, width: 68, start: 360, end: -1540, heading: 90 });
+export const AIRCRAFT = Object.freeze({ name: 'AX-9 Halcyon', stall: 68, rotation: 62, maxSpeed: 215, fuelSeconds: 720, clearance: 3.55 });
+export const SURVEY = Object.freeze({
+  name: 'First Light Survey', x: 0, z: -4700, halfWidth: 1050, halfLength: 2000,
+  altitude: 400, altitudeTolerance: 100, speed: 107.5, speedTolerance: 27.5, seconds: 26,
+});
+export const STEP = 1 / 120;
+export const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+export const damp = (a, b, rate, dt) => a + (b - a) * (1 - Math.exp(-rate * dt));
+export const heading = yaw => ((yaw * 180 / Math.PI + 90) % 360 + 360) % 360;
